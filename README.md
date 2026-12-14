@@ -1,14 +1,12 @@
 # Sewn by Saro — website
 
-Static site, no build step. Open `index.html` or host it.
+Static site, no build step: `index.html` (about + story), `shop.html`, `custom.html`.
 
 ## Host on GitHub Pages
-1. Create a repo and upload everything in this folder (keep the `assets` folder next to `index.html`).
+1. Upload everything in this folder to a repo (keep `assets/` next to the html files).
 2. Settings → Pages → Deploy from branch → `main` / root.
-3. Your site goes live at `https://<username>.github.io/<repo>/`.
 
-## Things to edit (top of the `<script>` in index.html, marked EDIT ME)
-- `price` for each colour (placeholder ₹1,299 — set real prices)
-- `sizes`
-- photos per colour (`assets/img/…`) — the flat-lay is drawn automatically as the last slide
-- `instagram` handle (orders are sent by Instagram DM)
+## Things to edit
+- `assets/js/common.js`, block marked EDIT ME: prices (placeholder ₹1,299), sizes, photos per colour, marigold fabric/care.
+- `index.html`: the "hi, i'm saro" story text (marked EDIT ME) is placeholder copy.
+- Custom form: by default it copies the brief and opens an Instagram DM. To receive briefs + inspo photos by email, create a free Formspree form and paste its URL into `formEndpoint` in `common.js`.

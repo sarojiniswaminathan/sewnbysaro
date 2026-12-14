@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom · Sewn by Saro</title>
+<meta name="description" content="Design your own hand-sewn top with Sewn by Saro. Sketch it, attach inspo, or just message on Instagram.">
+<meta name="theme-color" content="#FDF4EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%238E9A8B' stroke-width='5' stroke-dasharray='9 7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="custom">
+<main id="top">
+<section style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="pagehead" style="padding-top:0">
+      <p class="label">custom orders</p>
+      <h1 class="display" style="font-size:clamp(54px,7vw,92px)">make it yours</h1>
+      <p class="lede">play with the sketch, attach whatever inspires you, and tell me about the top you want. i'll reply and we'll figure it out together. prefer to just chat? the dm is always open.</p>
+      <div class="cta-row" style="margin-top:22px">
+        <a class="btn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">dm @sewnbysaro</a>
+        <a class="btn ghost" href="https://www.instagram.com/sewnbysaro" target="_blank" rel="noopener">see the instagram</a>
+      </div>
+    </div>
+
+    <div class="designer">
+      <!-- live sketch -->
+      <div class="preview" aria-live="polite">
+        <div class="pv" id="pv"></div>
+        <div class="cap" id="pvCap">your sketch</div>
+      </div>
+
+      <!-- form -->
+      <form id="form" novalidate>
+        <fieldset class="fset">
+          <legend><span class="n">1</span>sketch your top</legend>
+          <p class="sub">based on the everything halter. change anything, the sketch updates live.</p>
+
+          <div class="field"><label>colour</label>
+            <div class="dots" id="dots" role="radiogroup" aria-label="Colour"></div></div>
+          <div class="field"><label>fabric look</label>
+            <div class="opts2" id="optPat" role="radiogroup" aria-label="Fabric look"></div></div>
+          <div class="field"><label>neckline</label>
+            <div class="opts2" id="optNeck" role="radiogroup" aria-label="Neckline"></div></div>
+          <div class="field"><label>hem</label>
+            <div class="opts2" id="optHem" role="radiogroup" aria-label="Hem"></div></div>
+          <div class="field"><label>side slit</label>
+            <div class="opts2" id="optSlit" role="radiogroup" aria-label="Side slit"></div></div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend><span class="n">2</span>add your inspo</legend>
+          <p class="sub">screenshots, pinterest saves, a photo of something you love. up to 6 pictures.</p>
+          <label class="drop" id="drop"><div class="script">drop pictures here</div><div class="note">or tap to choose</div>
+            <input type="file" id="files" accept="image/*" multiple></label>
+          <div class="thumbs2" id="thumbs2"></div>
+          <div class="field" style="margin-top:16px"><label for="link">inspo link (optional)</label>
+            <input id="link" type="url" placeholder="pinterest, instagram…"></div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend><span class="n">3</span>tell me about you</legend>
+          <div class="two">
+            <div class="field"><label for="name">your name</label><input id="name" autocomplete="name" required><div class="bad" data-for="name"></div></div>
+            <div class="field"><label for="contact">instagram handle or phone</label><input id="contact" placeholder="@yourhandle" required><div class="bad" data-for="contact"></div></div>
+          </div>
+          <div class="field"><label for="what">what are we making?</label>
+            <select id="what">
+              <option>the everything halter in my own colour</option>
+              <option>a different top, from my inspo</option>
+              <option>something else entirely</option>
+              <option>not sure yet, let's talk</option>
+            </select></div>
+          <div class="two">
+            <div class="field"><label for="size">size or measurements</label><input id="size" placeholder="m, or bust / waist in cm"></div>
+            <div class="field"><label for="date">need it by</label><input id="date" type="date"></div>
+          </div>
+          <div class="field"><label for="budget">budget (optional)</label><input id="budget" placeholder="₹"></div>
+          <div class="field"><label for="notes">anything else?</label><textarea id="notes" placeholder="fabric ideas, how you'll wear it, details you love…"></textarea></div>
+          <button class="btn" type="submit" id="send" style="width:100%">send my idea to saro</button>
+          <p class="note" id="sendHint" style="margin-top:12px">this sends your brief by instagram dm. attach your inspo pictures in the chat and we're off.</p>
+        </fieldset>
+
+        <div class="sent" id="sent" role="status">
+          <div class="script">got it!</div>
+          <p id="sentMsg" style="max-width:26em;margin:0 auto 20px"></p>
+          <a class="btn" id="sentBtn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">open the dm</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="dmcard">
+      <div><div class="script">rather just talk?</div><p>skip the form. message me on instagram with your idea, a photo or a question.</p></div>
+      <a class="btn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">message @sewnbysaro</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/common.js"></script>
+<script>
+const COLOURS=[['sage print','#76855B'],['sage thread','#8E9A8B'],['stripe blue','#6E86C4'],['baby blue','#8FA8DA'],['navy','#1F2A4A'],['cocoa','#4A2C20'],['marigold','#E0712F'],['apricot','#EFA36B'],['blush','#E7B7A8'],['cream','#EADCC8'],['black','#1B1B1B']];
+const D={color:'#76855B',cname:'sage print',pat:'plain',neck:1,hem:true,slit:true};
+const OPT={
+  pat:[['plain','plain'],['textured','slub'],['stripe','stripe'],['windowpane','grid']],
+  neck:[['deep plunge',2],['classic v',1],['a little higher',0]],
+  hem:[['flared',true],['straight',false]],
+  slit:[['with a slit',true],['no slit',false]]
+};
+let files=[];
+
+function draw(){
+  const pv=$('#pv'); pv.innerHTML=flatSVG({color:D.color,pattern:D.pat,depth:D.neck,flare:D.hem,slit:D.slit,label:'Sketch of your custom top'});
+  pv.classList.remove('pv'); void pv.offsetWidth; pv.classList.add('pv');
+  $('#pvCap').textContent=D.cname+' · '+(OPT.pat.find(o=>o[1]===D.pat)[0]);
+}
+function radios(id,key,list){
+  const el=$(id); el.innerHTML=list.map(([t,v],i)=>`<button type="button" class="opt2" role="radio" aria-checked="${D[key]===v}" data-i="${i}">${t}</button>`).join('');
+  $$('.opt2',el).forEach(b=>b.addEventListener('click',()=>{ D[key]=list[+b.dataset.i][1]; $$('.opt2',el).forEach(x=>x.setAttribute('aria-checked',x===b)); draw(); }));
+}
+function buildDots(){
+  const el=$('#dots');
+  el.innerHTML=COLOURS.map(([n,h])=>`<button type="button" class="dotc" role="radio" aria-checked="${h===D.color}" aria-label="${n}" title="${n}" data-h="${h}" data-n="${n}" style="background:${h}"></button>`).join('')+
+   `<label class="dotc pick" title="pick any colour" aria-label="Pick any colour"><input type="color" id="cpick" value="#76855B"></label>`;
+  const sel=b=>{ $$('.dotc',el).forEach(x=>x.setAttribute('aria-checked',x===b)); };
+  $$('.dotc[data-h]',el).forEach(b=>b.addEventListener('click',()=>{ D.color=b.dataset.h; D.cname=b.dataset.n; sel(b); draw(); }));
+  $('#cpick').addEventListener('input',e=>{ D.color=e.target.value; D.cname='custom '+e.target.value; $$('.dotc',el).forEach(x=>x.setAttribute('aria-checked',false)); e.target.parentElement.setAttribute('aria-checked',true); draw(); });
+}
+
+/* inspo upload */
+function addFiles(list){
+  for(const f of list){ if(!f.type.startsWith('image/')) continue; if(files.length>=6){ toast('that\'s 6, the max ✦'); break; } files.push(f); }
+  renderThumbs();
+}
+function renderThumbs(){
+  $('#thumbs2').innerHTML=files.map((f,i)=>`<div class="th2"><img src="${URL.createObjectURL(f)}" alt="Inspo ${i+1}"><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+  $$('#thumbs2 button').forEach(b=>b.addEventListener('click',()=>{ files.splice(+b.dataset.i,1); renderThumbs(); }));
+}
+function initDrop(){
+  const d=$('#drop'), inp=$('#files');
+  inp.addEventListener('change',()=>{ addFiles(inp.files); inp.value=''; });
+  ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{ e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{ e.preventDefault(); d.classList.remove('over'); }));
+  d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+}
+
+/* submit */
+function brief(){
+  const g=id=>$('#'+id).value.trim();
+  const neck=OPT.neck.find(o=>o[1]===D.neck)[0], hem=D.hem?'flared':'straight';
+  return [`custom order request`,
+    `name: ${g('name')}`,`contact: ${g('contact')}`,`making: ${$('#what').value}`,
+    `my sketch: ${D.cname} (${D.color}), ${OPT.pat.find(o=>o[1]===D.pat)[0]}, ${neck} neckline, ${hem} hem, ${D.slit?'with side slit':'no slit'}`,
+    `size: ${g('size')||'-'}`,`need by: ${g('date')||'-'}`,`budget: ${g('budget')||'-'}`,
+    `inspo link: ${g('link')||'-'}`,`inspo pictures: ${files.length?files.length+' (i\'ll send them in this chat)':'none'}`,
+    `notes: ${g('notes')||'-'}`].join('\n');
+}
+function validate(){
+  let ok=true; const need=['name','contact'];
+  need.forEach(id=>{ const el=$('#'+id), bad=$(`.bad[data-for="${id}"]`); const v=!!el.value.trim(); bad.textContent=v?'':'this one is needed so i can reply.'; if(!v&&ok){ el.focus(); } ok=ok&&v; });
+  return ok;
+}
+function initForm(){
+  $('#form').addEventListener('submit',async e=>{
+    e.preventDefault(); if(!validate()) return;
+    const txt=brief(); const btn=$('#send'); btn.disabled=true; btn.textContent='sending…';
+    const show=(msg,btnTxt)=>{ $$('#form .fset').forEach(f=>f.style.display='none'); $('#sentMsg').textContent=msg; $('#sentBtn').textContent=btnTxt; $('#sent').classList.add('on'); $('#sent').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); const r=$('#sent').getBoundingClientRect(); loops(r.left+r.width/2,r.top+60,16); };
+    if(SHOP.formEndpoint){
+      try{
+        const fd=new FormData(); fd.append('brief',txt); fd.append('name',$('#name').value); fd.append('contact',$('#contact').value); files.forEach((f,i)=>fd.append('inspo'+(i+1),f));
+        const r=await fetch(SHOP.formEndpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+        if(!r.ok) throw 0; show('your idea is on its way to saro. expect a reply soon.','say hi on instagram'); return;
+      }catch(_){ /* fall through to dm */ }
+    }
+    const done=()=>{ show('your brief is copied. open the dm, paste it in, and attach your inspo pictures. saro will take it from there.','open the dm'); window.open(IG_DM,'_blank','noopener'); };
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done,done);
+  });
+  if(!SHOP.formEndpoint) return;
+  $('#sendHint').textContent='your brief and pictures go straight to saro, who will reply by instagram or phone.';
+}
+
+window.pageInit=()=>{
+  buildDots(); radios('#optPat','pat',OPT.pat); radios('#optNeck','neck',OPT.neck); radios('#optHem','hem',OPT.hem); radios('#optSlit','slit',OPT.slit);
+  initDrop(); initForm(); draw();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · Sewn by Saro</title>
+<meta name="description" content="Shop the everything halter in blue stripe, navy, cocoa and marigold. Cut, sewn and finished by hand.">
+<meta name="theme-color" content="#FDF4EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%238E9A8B' stroke-width='5' stroke-dasharray='9 7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="shop">
+<main id="top">
+
+<section id="shop" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <p class="label">the everything halter</p>
+        <h1 class="display" style="font-size:clamp(54px,7vw,88px)">pick your thread</h1>
+      </div>
+      <p>swipe the photos, tap a colour. the last picture in every set is the top on its own.</p>
+    </div>
+
+    <div class="shop">
+      <div class="gallery" aria-label="Product photos">
+        <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose photo"></div>
+        <div>
+          <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The everything halter photos">
+            <div class="count" id="count">1 / 3</div>
+            <div class="flatflag" id="flatflag">the top</div>
+            <div class="track-g" id="trackG"></div>
+            <button class="arrow prev" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="arrow next" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="heart" id="heart"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg></div>
+          </div>
+        </div>
+        <p class="hint">double-tap a photo to love it. hover to zoom.</p>
+      </div>
+
+      <div class="buy">
+        <p class="label" id="fullName">the blue stripe everything halter</p>
+        <h2 class="script name" id="colName">blue stripe</h2>
+        <div class="priceline"><span class="price" id="price">₹1,299</span><span class="fabric" id="fabric">cut in linen</span></div>
+
+        <div class="band" style="height:46px;border-radius:12px" aria-hidden="true"><i class="pat-leaf"></i><i class="pat-stripe"></i><i class="pat-grid"></i><i class="pat-slub"></i></div>
+
+        <div class="block">
+          <div class="label"><span>colour</span><small>tap one. the whole site follows.</small></div>
+          <div class="swatches" role="radiogroup" aria-label="Colour" id="swatches"></div>
+        </div>
+
+        <div class="block">
+          <div class="label"><span>size</span><small>not sure? <a href="custom.html">ask saro</a></small></div>
+          <div class="sizes" role="radiogroup" aria-label="Size" id="sizes"></div>
+        </div>
+
+        <div class="cta">
+          <div class="err" id="err" role="alert"></div>
+          <button class="btn" id="add">add to bag</button>
+        </div>
+
+        <div class="block" style="margin-top:34px">
+          <details class="acc" open><summary class="h2">the cut</summary>
+            <div class="in"><ul>
+              <li>halter neck with a deep plunge front</li>
+              <li>seamed bust that sits close to the body</li>
+              <li>soft flare at the hem with a little side slit</li>
+              <li>cut, sewn and finished by hand</li>
+            </ul></div></details>
+          <details class="acc"><summary class="h2">fabric and care</summary>
+            <div class="in" id="accCare"></div></details>
+          <details class="acc"><summary class="h2">made by hand</summary>
+            <div class="in" id="accHand"></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- quiz -->
+<section class="vals" id="quizsec">
+  <div class="wrap">
+    <div class="quiz" id="quiz">
+      <div>
+        <p class="label">two questions</p>
+        <h2 class="display" style="font-size:clamp(46px,5.6vw,72px);margin-top:8px">which halter are you?</h2>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- note card -->
+<section class="story" id="story">
+  <div class="wrap grid">
+    <div class="card-scene">
+      <div class="notecard" id="notecard" tabindex="0" role="button" aria-label="Note card, tap to flip and write your note">
+        <div class="nc front">
+          <div class="ph"><div class="disc"><img id="ncImg" src="assets/img/stripe-1.jpg" alt=""></div></div>
+          <div class="tx">
+            <div class="script">made for you</div>
+            <div class="label" id="ncLabel">the blue stripe everything halter</div>
+            <p id="ncText">every stripe on this top was lined up by hand. thank you for giving it a home.</p>
+            <div class="sig"><span>—</span><b>saro</b></div>
+            <div class="foot"><span class="ig">@sewnbysaro</span><img src="assets/brand/logo.jpg" alt="Sewn by Saro"></div>
+          </div>
+        </div>
+        <div class="nc back">
+          <div class="bandv band"><i class="pat-leaf"></i><i class="pat-stripe"></i><i class="pat-grid"></i><i class="pat-slub"></i></div>
+          <div class="wr" onclick="event.stopPropagation()">
+            <div class="script">dear <input id="noteTo" maxlength="24" aria-label="Who is the note for" placeholder="you"></div>
+            <textarea id="noteBody" maxlength="140" rows="5" aria-label="Your note" placeholder="write something sweet. we'll hand-copy it onto the card."></textarea>
+            <div class="wl">with love</div>
+          </div>
+          <div class="cr2">
+            <div class="script">care</div>
+            <div class="label" id="ncFab">linen</div>
+            <div id="ncCare"></div>
+            <img src="assets/brand/logo.jpg" alt="Sewn by Saro">
+            <div class="ig">@sewnbysaro</div>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="text-align:center;margin-top:20px">tap the card to flip it and write your own</p>
+    </div>
+    <div class="copy">
+      <p class="label">in every parcel</p>
+      <h2 class="h1">a note card, written for whoever is wearing it.</h2>
+      <p>each halter comes with one of these. flip it over, write a few lines for yourself or for a friend, and we'll hand-copy it onto the card before it ships.</p>
+      <label class="chk"><input type="checkbox" id="noteOn"> add my note to the order</label>
+      <div class="row"><a class="btn" href="#shop">back to the halter</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- care -->
+<section class="care" id="care">
+  <div class="wrap grid">
+    <div class="care-board">
+      <div class="tog" role="group" aria-label="Fabric">
+        <button id="fabLinen" aria-pressed="true">linen</button>
+        <button id="fabPoplin" aria-pressed="false">poplin</button>
+      </div>
+      <div class="icons" id="icons"></div>
+      <div class="care-lines" id="careLines"></div>
+    </div>
+    <div>
+      <p class="label">look after it</p>
+      <h2 class="display" style="font-size:clamp(54px,7vw,88px);margin:8px 0 18px">wash it kindly</h2>
+      <p style="max-width:28em;margin-bottom:14px">hand-sewn pieces last longest when they're treated gently. tap an icon to see what it means. the fabric switches itself when you change colour.</p>
+      <p class="note" id="careNote"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/common.js"></script>
+<script>
+/* ── care icons, drawn to match the hang tag ── */
+const ICONS = {
+  hand:{t:'hand wash cold',s:'<path class="wig" d="M5 17q9 5 19 0t19 0l-4 21q-.4 2.4-3 2.4H12q-2.6 0-3-2.4z"/><path d="M18 33v-6m4 6v-9m4 9v-9m4 9v-6m-14 6h14"/>'},
+  machine:{t:'machine wash gentle',s:'<path class="wig" d="M5 17q9 5 19 0t19 0l-4 21q-.4 2.4-3 2.4H12q-2.6 0-3-2.4z"/><path d="M15 33q4.5-4 9 0t9 0"/><path d="M12 45h24"/>'},
+  nobleach:{t:'no bleach',s:'<path d="M24 6L43 41H5z"/><path class="xx" d="M14 12l23 31M34 12L11 43"/>'},
+  notumble:{t:'no tumble dry',s:'<rect x="5" y="5" width="38" height="38" rx="1"/><circle cx="24" cy="24" r="12"/><path class="xx" d="M5 5l38 38M43 5L5 43"/>'},
+  tumblelow:{t:'tumble dry low',s:'<rect x="5" y="5" width="38" height="38" rx="1"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="1.8" fill="currentColor"/>'},
+  shade:{t:'line dry in shade',s:'<rect x="5" y="5" width="38" height="38" rx="1"/><path class="wig" d="M5 22L22 5"/><path d="M24 15v28"/>'},
+  iron1:{t:'cool iron on the reverse',s:'<path class="steam" d="M5 38h36q2 0 2-2 0-12-13-14H17l-6 9q-6 2-6 7z"/><circle cx="26" cy="31" r="1.8" fill="currentColor"/>'},
+  iron2:{t:'warm iron while damp',s:'<path class="steam" d="M5 38h36q2 0 2-2 0-12-13-14H17l-6 9q-6 2-6 7z"/><circle cx="22" cy="31" r="1.8" fill="currentColor"/><circle cx="30" cy="31" r="1.8" fill="currentColor"/>'}
+};
+const icon = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[k].s}</svg>`;
+const CARE = {
+  linen:{ set:['hand','nobleach','notumble','shade','iron1'], lines:['hand wash cold, inside out.','no bleach, no tumble dry.','line dry in shade.','cool iron on the reverse.'],
+          card:'wash in cold water on a gentle cycle, air dry out of direct sunlight, and iron while damp if needed' },
+  poplin:{ set:['machine','nobleach','tumblelow','iron2'], lines:['machine wash poplin in cold water on a gentle cycle, tumble dry on low heat, and iron on a warm cotton setting while slightly damp.'],
+          card:'machine wash poplin in cold water on a gentle cycle, tumble dry on low heat, and iron on a warm cotton setting while slightly damp' }
+};
+
+/* ── gallery: up to 2 model photos, then the top on its own ── */
+let trackG, stage;
+const flatSlide = (key)=>{ const C=SHOP.colours[key]; return C.flat ? `<img src="assets/img/${C.flat}.jpg" alt="${C.full} on its own, no model" loading="lazy" width="900" height="1200">` : flatSVG({color:'#E0712F',pattern:'slub',label:'The marigold halter on its own, no model'}); };
+const slidesFor = c => SHOP.colours[c].photos.length+1;
+function buildGallery(){
+  const C=SHOP.colours[state.colour];
+  trackG.innerHTML = C.photos.map((p,i)=>`<div class="slide"><img src="assets/img/${p}.jpg" alt="${C.full}, photo ${i+1}" ${i?'loading="lazy"':''} width="1000" height="1333"></div>`).join('')
+    + `<div class="slide flat">${flatSlide(state.colour)}</div>`;
+  $('#thumbs').innerHTML = C.photos.map((p,i)=>`<button class="thumb" role="tab" aria-label="Photo ${i+1}" data-i="${i}"><img src="assets/img/${p}.jpg" alt="" loading="lazy"></button>`).join('')
+    + `<button class="thumb" role="tab" aria-label="The top on its own" data-i="${C.photos.length}">${flatSlide(state.colour)}</button>`;
+  $$('#thumbs .thumb').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+  go(0,true);
+}
+function go(i,instant){
+  const n=slidesFor(state.colour);
+  state.slide=(i+n)%n;
+  trackG.style.transition=instant?'none':'';
+  trackG.style.transform=`translateX(${-state.slide*100}%)`;
+  if(instant){ void trackG.offsetWidth; trackG.style.transition=''; }
+  $('#count').textContent=`${state.slide+1} / ${n}`;
+  $('#flatflag').classList.toggle('on',state.slide===n-1);
+  $$('#thumbs .thumb').forEach((b,k)=>b.setAttribute('aria-current',k===state.slide));
+}
+function love(e){ const h=$('#heart'); h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); loops(e.clientX,e.clientY,8); }
+function initGallery(){
+  trackG=$('#trackG'); stage=$('#stage');
+  $('#prev').addEventListener('click',()=>go(state.slide-1));
+  $('#next').addEventListener('click',()=>go(state.slide+1));
+  stage.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft')go(state.slide-1); if(e.key==='ArrowRight')go(state.slide+1); });
+  let sx=0,dx=0,drag=false,moved=false,lastTap=0;
+  stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.arrow'))return; drag=true;moved=false;sx=e.clientX;dx=0; trackG.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove',e=>{
+    if(drag){ dx=e.clientX-sx; if(Math.abs(dx)>6)moved=true; trackG.style.transform=`translateX(calc(${-state.slide*100}% + ${dx}px))`; }
+    else if(e.pointerType==='mouse'){ const r=stage.getBoundingClientRect(); const sl=$$('.slide',trackG)[state.slide]; const im=sl&&!sl.classList.contains('flat')&&sl.firstElementChild; if(im){ im.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%'); im.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%'); } }
+  });
+  const end=e=>{ if(!drag)return; drag=false; trackG.classList.remove('drag');
+    const w=stage.getBoundingClientRect().width;
+    if(Math.abs(dx)>w*.18) go(state.slide+(dx<0?1:-1)); else go(state.slide);
+    if(!moved){ const now=Date.now(); if(now-lastTap<350) love(e); lastTap=now; } };
+  stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end);
+  stage.addEventListener('mouseenter',()=>stage.classList.add('zoom')); stage.addEventListener('mouseleave',()=>stage.classList.remove('zoom'));
+}
+
+/* ── swatches + sizes ── */
+function buildSwatches(){
+  $('#swatches').innerHTML=Object.entries(SHOP.colours).map(([k,c])=>
+   `<button class="sw" role="radio" aria-checked="${k===state.colour}" data-k="${k}" aria-label="${c.name}"><span class="ring"><span class="chip chip-${k}"><i></i></span></span><span class="nm">${c.name}</span></button>`).join('');
+  $$('.sw').forEach(b=>b.addEventListener('click',e=>pick(b.dataset.k,e)));
+  $('#sizes').innerHTML=SHOP.sizes.map(s=>`<button class="size" role="radio" aria-checked="false" data-s="${s}">${s}</button>`).join('');
+  $$('.size').forEach(b=>b.addEventListener('click',()=>{ state.size=b.dataset.s; $$('.size').forEach(x=>x.setAttribute('aria-checked',x===b)); $('#err').textContent=''; }));
+}
+function pick(k,e,scroll){
+  const changed = k!==state.colour;
+  state.colour=k;
+  setTheme(k,e);                       // ← the whole site becomes this top
+  $$('.sw').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===k));
+  renderProduct(changed);
+  if(changed||e) toast(`now showing: ${SHOP.colours[k].name} ✦`);
+  if(scroll) $('#shop').scrollIntoView({behavior:reduce?'auto':'smooth'});
+}
+function renderProduct(rebuild=true){
+  const C=SHOP.colours[state.colour];
+  $('#fullName').textContent=C.full; $('#colName').textContent=C.name;
+  $('#price').textContent=money(C.price); $('#fabric').textContent='cut in '+C.fabric;
+  if(rebuild) buildGallery();
+  $('#accHand').innerHTML=`<p>${C.hand}</p><p class="note" style="margin-top:10px">${C.cnote}</p>`;
+  careRender(C.fabric);
+  $('#ncImg').src=`assets/img/${C.photos[0]}.jpg`; $('#ncLabel').textContent=C.full; $('#ncText').textContent=C.card;
+}
+
+/* ── care ── */
+let careFab='linen', careManual=false;
+function careRender(fab,manual){
+  if(manual){ careFab=fab; careManual=true; } else if(!careManual){ careFab=fab; }
+  const f=CARE[careFab];
+  $('#fabLinen').setAttribute('aria-pressed',careFab==='linen'); $('#fabPoplin').setAttribute('aria-pressed',careFab==='poplin');
+  $('#icons').innerHTML=f.set.map(k=>`<button class="ico" aria-pressed="false" data-k="${k}">${icon(k)}<span class="cap">${ICONS[k].t}</span></button>`).join('');
+  $$('#icons .ico').forEach(b=>b.addEventListener('click',()=>{ $$('#icons .ico').forEach(x=>x.setAttribute('aria-pressed',x===b)); toast(ICONS[b.dataset.k].t); }));
+  const C=SHOP.colours[state.colour];
+  const note = careFab===C.fabric ? C.cnote : (careFab==='linen' ? SHOP.colours.navy.cnote : SHOP.colours.cocoa.cnote);
+  $('#careLines').innerHTML=f.lines.map(l=>`<div>${l}</div>`).join('')+`<div class="note">${note}</div>`;
+  $('#careNote').textContent = careFab==='linen' ? 'the blue stripe, navy and marigold halters follow the linen care.' : 'the cocoa halter is cut in cotton poplin.';
+  $('#accCare').innerHTML=`<div class="label" style="margin-bottom:8px">${careFab}</div><div style="display:flex;gap:10px;color:var(--support);margin-bottom:12px">${f.set.map(k=>`<span style="width:34px">${icon(k)}</span>`).join('')}</div>`+f.lines.map(l=>`<div>${l}</div>`).join('');
+  $('#ncFab').textContent=careFab; $('#ncCare').textContent=f.card;
+}
+
+/* ── quiz ── */
+function initQuiz(){
+  const Q=[
+   {q:'your saturday looks like…',a:[['thrift run and iced coffee','stripe'],['chai, a book, and rain','cocoa'],['out until the lights go off','navy'],['golden hour, no plans','marigold']]},
+   {q:'pick a mood',a:[['fresh','stripe'],['cosy','cocoa'],['main character','navy'],['sunny','marigold']]}
+  ];
+  const blurb={stripe:'bright, a little playful, always lined up.',navy:'quietly dramatic. the room notices.',cocoa:'warm, soft and effortlessly put together.',marigold:'glowing, bold and impossible to miss.'};
+  let i=0,score={}; const body=$('#quizBody');
+  function render(){
+    if(i>=Q.length){
+      const k=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];
+      body.innerHTML=`<div class="res"><div class="script">you're the ${SHOP.colours[k].name} halter</div><p style="margin-bottom:20px">${blurb[k]}</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="qGo">meet your halter</button><button class="btn ghost" id="qAgain">go again</button></div></div>`;
+      $('#qGo').addEventListener('click',e=>pick(k,e,true)); $('#qAgain').addEventListener('click',()=>{i=0;score={};render();}); return;
+    }
+    const q=Q[i];
+    body.innerHTML=`<div class="q"><div class="step">${Q.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('')}</div><div class="qt">${q.q}</div><div class="opts">${q.a.map(([t,k])=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div></div>`;
+    $$('.opt',body).forEach(b=>b.addEventListener('click',()=>{ score[b.dataset.k]=(score[b.dataset.k]||0)+1; i++; render(); }));
+  }
+  render();
+}
+
+/* ── note card ── */
+function initNote(){
+  const nc=$('#notecard');
+  nc.addEventListener('click',()=>nc.classList.toggle('flip'));
+  nc.addEventListener('keydown',e=>{ if(e.target.id==='notecard'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nc.classList.toggle('flip');} });
+  $('#noteTo').value=state.note.to||''; $('#noteBody').value=state.note.text||''; $('#noteOn').checked=!!state.note.on;
+  ['#noteTo','#noteBody'].forEach(s=>$(s).addEventListener('input',()=>{ state.note.to=$('#noteTo').value; state.note.text=$('#noteBody').value; save(); renderBag(); }));
+  $('#noteOn').addEventListener('change',e=>{ state.note.on=e.target.checked; save(); renderBag(); if(e.target.checked) toast('note added to your order ✦'); });
+}
+
+/* ── add to bag ── */
+function flyToBag(){
+  if(reduce)return;
+  const src=$$('.slide img',trackG)[0]; if(!src)return;
+  const r=stage.getBoundingClientRect(), b=$('.bag-btn').getBoundingClientRect();
+  const im=new Image(); im.src=src.src; im.className='fly'; document.body.appendChild(im);
+  const w=r.width*.5,h=w*1.333; Object.assign(im.style,{left:r.left+r.width/2-w/2+'px',top:r.top+r.height/2-h/2+'px',width:w+'px',height:h+'px'});
+  im.animate([{transform:'none',opacity:1,borderRadius:'28px'},{transform:`translate(${b.left+b.width/2-(r.left+r.width/2)}px,${b.top+b.height/2-(r.top+r.height/2)}px) scale(.05) rotate(25deg)`,opacity:.6,borderRadius:'50%'}],{duration:900,easing:'cubic-bezier(.6,-.2,.3,1)'}).onfinish=()=>im.remove();
+}
+function initAdd(){
+  $('#add').addEventListener('click',e=>{
+    if(!state.size){ $('#err').textContent='pick a size first.'; const s=$('#sizes'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); return; }
+    const ex=state.bag.find(b=>b.colour===state.colour&&b.size===state.size);
+    if(ex) ex.qty++; else state.bag.push({colour:state.colour,size:state.size,qty:1});
+    save(); renderBag();
+    const bb=$('.bag-btn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
+    flyToBag(); const r=e.currentTarget.getBoundingClientRect(); loops(r.left+r.width/2,r.top+r.height/2,14);
+    toast(`added ${SHOP.colours[state.colour].name}, size ${state.size.toUpperCase()} ✦`);
+  });
+  $('#fabLinen').addEventListener('click',()=>careRender('linen',true));
+  $('#fabPoplin').addEventListener('click',()=>careRender('poplin',true));
+}
+
+window.pageInit=()=>{
+  initGallery(); buildSwatches(); renderProduct(true); initQuiz(); initNote(); initAdd();
+  /* deep link: shop.html#navy picks that colour */
+  const h=location.hash.slice(1); if(SHOP.colours[h]) pick(h,null);
+};
+</script>
+</body>
+</html>
