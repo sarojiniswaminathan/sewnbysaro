@@ -154,7 +154,7 @@ function mountChrome(){
   <footer>
     <svg class="thread th-a" data-thread="tr"></svg><svg class="thread th-b" data-thread="bl"></svg>
     <div class="wrap">
-      <img class="fl" src="assets/brand/logo-cream.png" alt="Sewn by Saro" width="806" height="443">
+      <img class="fl" src="assets/brand/logo-cream.png" alt="Sewn by Saro" width="806" height="243">
       <p class="tagline">handmade, for you ♥</p>
       <a class="ig" href="${IG_URL}" target="_blank" rel="noopener">@sewnbysaro</a>
       <p class="small"><a href="index.html">about</a> · <a href="shop.html">shop</a> · <a href="custom.html">custom</a></p>
