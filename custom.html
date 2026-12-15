@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custom · Sewn by Saro</title>
-<meta name="description" content="Design your own hand-sewn top with Sewn by Saro. Sketch it, attach inspo, or just message on Instagram.">
+<meta name="description" content="Design your own hand-sewn piece with Sewn by Saro. Answer six quick questions, or just message on Instagram.">
 <meta name="theme-color" content="#FDF4EB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%238E9A8B' stroke-width='5' stroke-dasharray='9 7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -13,85 +13,106 @@
 <main id="top">
 <section style="padding-top:clamp(40px,6vw,80px)">
   <div class="wrap">
-    <div class="pagehead" style="padding-top:0">
+    <div class="pagehead" style="padding-top:0;text-align:center">
       <p class="label">custom orders</p>
       <h1 class="display" style="font-size:clamp(54px,7vw,92px)">make it yours</h1>
-      <p class="lede">play with the sketch, attach whatever inspires you, and tell me about the top you want. i'll reply and we'll figure it out together. prefer to just chat? the dm is always open.</p>
-      <div class="cta-row" style="margin-top:22px">
-        <a class="btn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">dm @sewnbysaro</a>
+      <p class="lede" style="margin:0 auto">six quick questions, one at a time. tell me what you're dreaming of and i'll take it from there.</p>
+    </div>
+
+    <form class="wiz" id="wiz" novalidate>
+      <div class="wprog"><span class="lab" id="plab">question 1 of 6</span><div class="wbar" id="pbar"></div></div>
+
+      <!-- 1 inspo -->
+      <div class="wp on" data-step="1">
+        <div class="wq"><span class="num">1</span><h2>upload your pinterest inspo</h2></div>
+        <p class="wsub">screenshots, saves, a photo of something you love. add up to 6 pictures, or paste a link to your board.</p>
+        <label class="drop" id="drop"><div class="script">drop pictures here</div><div class="note">or tap to choose from your phone</div>
+          <input type="file" id="files" accept="image/*" multiple></label>
+        <div class="thumbs2" id="thumbs2"></div>
+        <div class="field" style="margin-top:18px"><label for="link">pinterest board or pin link (optional)</label>
+          <input id="link" type="url" placeholder="https://pinterest.com/…"></div>
+        <p class="note">no inspo yet? that's okay, just hit next.</p>
+      </div>
+
+      <!-- 2 type -->
+      <div class="wp" data-step="2">
+        <div class="wq"><span class="num">2</span><h2>what are we making?</h2></div>
+        <p class="wsub">pick the type of clothing. the next question changes to match.</p>
+        <div class="typecards" role="radiogroup" aria-label="Type of clothing" id="types">
+          <button type="button" class="tcard" role="radio" aria-checked="false" data-t="top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6l-9 7 4 7 5-3v25h14V17l5 3 4-7-9-7c-1 4-4 6-7 6s-6-2-7-6z"/></svg><span class="script">top</span><small>halters, tanks, blouses</small></button>
+          <button type="button" class="tcard" role="radio" aria-checked="false" data-t="bottom"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h24l3 36H27l-3-20-3 20H9z"/><path d="M12 12h24"/></svg><span class="script">bottom</span><small>skirts, trousers, shorts</small></button>
+          <button type="button" class="tcard" role="radio" aria-checked="false" data-t="onepiece"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5l-5 6 4 4v6l-7 22h28l-7-22v-6l4-4-5-6c-1 3-3 4-6 4s-5-1-6-4z"/><path d="M17 21h14"/></svg><span class="script">one-piece</span><small>dresses, jumpsuits, sets</small></button>
+        </div>
+        <div class="werr" id="e2" role="alert"></div>
+      </div>
+
+      <!-- 3 measurements -->
+      <div class="wp" data-step="3">
+        <div class="wq"><span class="num">3</span><h2 id="m-title">your measurements</h2></div>
+        <p class="wsub" id="m-sub">measure over light clothing or underwear, keep the tape snug but not tight. tap a box and the matching line lights up on the drawing.</p>
+        <div class="mgrid">
+          <div>
+            <div class="unit" role="group" aria-label="Units"><button type="button" id="uCm" aria-pressed="true">cm</button><button type="button" id="uIn" aria-pressed="false">inches</button></div>
+            <div class="mfields" id="mfields"></div>
+            <p class="note">can't get every number? fill what you can, saro will help with the rest.</p>
+          </div>
+          <div class="mfig"><div id="mfig"></div><p class="cap">how to measure</p></div>
+        </div>
+      </div>
+
+      <!-- 4 fabric -->
+      <div class="wp" data-step="4">
+        <div class="wq"><span class="num">4</span><h2>and the fabric?</h2></div>
+        <p class="wsub">saro can source it, or you can bring fabric you'd like to repurpose.</p>
+        <div class="fabcards" role="radiogroup" aria-label="Fabric" id="fabs">
+          <button type="button" class="tcard" role="radio" aria-checked="false" data-f="source"><span class="script">saro sources it</span><small>locally sourced linen, cotton and poplin blends, organic and sustainable.</small></button>
+          <button type="button" class="tcard" role="radio" aria-checked="false" data-f="own"><span class="script">i have fabric</span><small>something you already own that you want to give a second life.</small></button>
+        </div>
+        <div class="field"><label for="fabnote" id="fabLab">colours, feel, anything you have in mind</label>
+          <textarea id="fabnote" placeholder="e.g. soft linen in a warm cream, or an old saree I love…" style="min-height:110px"></textarea></div>
+        <div class="werr" id="e4" role="alert"></div>
+      </div>
+
+      <!-- 5 deadline -->
+      <div class="wp" data-step="5">
+        <div class="wq"><span class="num">5</span><h2>when do you need it by?</h2></div>
+        <p class="wsub">handmade takes time, so the earlier the better. if there's an occasion, tell me the date.</p>
+        <div class="field" style="max-width:340px"><label for="date">deadline</label><input id="date" type="date"></div>
+        <label class="chkrow"><input type="checkbox" id="norush"> no rush, whenever it's ready</label>
+        <div class="werr" id="e5" role="alert"></div>
+      </div>
+
+      <!-- 6 specifics -->
+      <div class="wp" data-step="6">
+        <div class="wq"><span class="num">6</span><h2>any other specifics?</h2></div>
+        <p class="wsub">describe it in as much detail as you like: the vibe, the fit, the details, how you'll wear it.</p>
+        <div class="field"><textarea id="notes" aria-label="Other specifics" placeholder="tell me everything…" style="min-height:190px"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="name">your name</label><input id="name" autocomplete="name"><div class="bad" data-for="name"></div></div>
+          <div class="field"><label for="contact">instagram handle or phone</label><input id="contact" placeholder="@yourhandle"><div class="bad" data-for="contact"></div></div>
+        </div>
+        <p class="note" id="sendHint">this sends your answers by instagram dm. attach your inspo pictures in the chat and we're off.</p>
+      </div>
+
+      <div class="wnav">
+        <button type="button" class="btn ghost" id="back" style="visibility:hidden">back</button>
+        <button type="submit" class="btn" id="next">next</button>
+      </div>
+
+      <div class="sent" id="sent" role="status">
+        <div class="script">got it!</div>
+        <p id="sentMsg" style="max-width:26em;margin:0 auto 20px"></p>
+        <a class="btn" id="sentBtn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">open the dm</a>
+      </div>
+    </form>
+
+    <div class="dmbig">
+      <h2 class="display" style="font-size:clamp(54px,7vw,88px)">or just dm her</h2>
+      <p>skip the questions. message saro on instagram with an idea, a photo or a quick question, and she'll reply there.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">message @sewnbysaro</a>
         <a class="btn ghost" href="https://www.instagram.com/sewnbysaro" target="_blank" rel="noopener">see the instagram</a>
       </div>
-    </div>
-
-    <div class="designer">
-      <!-- live sketch -->
-      <div class="preview" aria-live="polite">
-        <div class="pv" id="pv"></div>
-        <div class="cap" id="pvCap">your sketch</div>
-      </div>
-
-      <!-- form -->
-      <form id="form" novalidate>
-        <fieldset class="fset">
-          <legend><span class="n">1</span>sketch your top</legend>
-          <p class="sub">based on the everything halter. change anything, the sketch updates live.</p>
-
-          <div class="field"><label>colour</label>
-            <div class="dots" id="dots" role="radiogroup" aria-label="Colour"></div></div>
-          <div class="field"><label>fabric look</label>
-            <div class="opts2" id="optPat" role="radiogroup" aria-label="Fabric look"></div></div>
-          <div class="field"><label>neckline</label>
-            <div class="opts2" id="optNeck" role="radiogroup" aria-label="Neckline"></div></div>
-          <div class="field"><label>hem</label>
-            <div class="opts2" id="optHem" role="radiogroup" aria-label="Hem"></div></div>
-          <div class="field"><label>side slit</label>
-            <div class="opts2" id="optSlit" role="radiogroup" aria-label="Side slit"></div></div>
-        </fieldset>
-
-        <fieldset class="fset">
-          <legend><span class="n">2</span>add your inspo</legend>
-          <p class="sub">screenshots, pinterest saves, a photo of something you love. up to 6 pictures.</p>
-          <label class="drop" id="drop"><div class="script">drop pictures here</div><div class="note">or tap to choose</div>
-            <input type="file" id="files" accept="image/*" multiple></label>
-          <div class="thumbs2" id="thumbs2"></div>
-          <div class="field" style="margin-top:16px"><label for="link">inspo link (optional)</label>
-            <input id="link" type="url" placeholder="pinterest, instagram…"></div>
-        </fieldset>
-
-        <fieldset class="fset">
-          <legend><span class="n">3</span>tell me about you</legend>
-          <div class="two">
-            <div class="field"><label for="name">your name</label><input id="name" autocomplete="name" required><div class="bad" data-for="name"></div></div>
-            <div class="field"><label for="contact">instagram handle or phone</label><input id="contact" placeholder="@yourhandle" required><div class="bad" data-for="contact"></div></div>
-          </div>
-          <div class="field"><label for="what">what are we making?</label>
-            <select id="what">
-              <option>the everything halter in my own colour</option>
-              <option>a different top, from my inspo</option>
-              <option>something else entirely</option>
-              <option>not sure yet, let's talk</option>
-            </select></div>
-          <div class="two">
-            <div class="field"><label for="size">size or measurements</label><input id="size" placeholder="m, or bust / waist in cm"></div>
-            <div class="field"><label for="date">need it by</label><input id="date" type="date"></div>
-          </div>
-          <div class="field"><label for="budget">budget (optional)</label><input id="budget" placeholder="₹"></div>
-          <div class="field"><label for="notes">anything else?</label><textarea id="notes" placeholder="fabric ideas, how you'll wear it, details you love…"></textarea></div>
-          <button class="btn" type="submit" id="send" style="width:100%">send my idea to saro</button>
-          <p class="note" id="sendHint" style="margin-top:12px">this sends your brief by instagram dm. attach your inspo pictures in the chat and we're off.</p>
-        </fieldset>
-
-        <div class="sent" id="sent" role="status">
-          <div class="script">got it!</div>
-          <p id="sentMsg" style="max-width:26em;margin:0 auto 20px"></p>
-          <a class="btn" id="sentBtn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">open the dm</a>
-        </div>
-      </form>
-    </div>
-
-    <div class="dmcard">
-      <div><div class="script">rather just talk?</div><p>skip the form. message me on instagram with your idea, a photo or a question.</p></div>
-      <a class="btn" href="https://ig.me/m/sewnbysaro" target="_blank" rel="noopener">message @sewnbysaro</a>
     </div>
   </div>
 </section>
@@ -99,89 +120,139 @@
 
 <script src="assets/js/common.js"></script>
 <script>
-const COLOURS=[['sage print','#76855B'],['sage thread','#8E9A8B'],['stripe blue','#6E86C4'],['baby blue','#8FA8DA'],['navy','#1F2A4A'],['cocoa','#4A2C20'],['marigold','#E0712F'],['apricot','#EFA36B'],['blush','#E7B7A8'],['cream','#EADCC8'],['black','#1B1B1B']];
-const D={color:'#76855B',cname:'sage print',pat:'plain',neck:1,hem:true,slit:true};
-const OPT={
-  pat:[['plain','plain'],['textured','slub'],['stripe','stripe'],['windowpane','grid']],
-  neck:[['deep plunge',2],['classic v',1],['a little higher',0]],
-  hem:[['flared',true],['straight',false]],
-  slit:[['with a slit',true],['no slit',false]]
+/* ── measurements ── */
+const FIELDS={
+  shoulder:['shoulder width','tip to tip across the back'],
+  bust:['bust','around the fullest part'],
+  underbust:['underbust (band)','snug, just below the bust'],
+  waist:['waist','around the narrowest part'],
+  hips:['hips','around the fullest part'],
+  toplen:['length of top','shoulder to where you want the hem'],
+  thigh:['thigh','around the fullest part of one leg'],
+  rise:['rise','waist down to the crotch'],
+  inseam:['inseam','crotch down to the ankle'],
+  botlen:['length of bottom','waist to where you want the hem'],
+  full:['full length','shoulder to where you want the hem']
 };
-let files=[];
+const TYPES={ top:['shoulder','bust','underbust','waist','hips','toplen'], bottom:['waist','hips','thigh','rise','inseam','botlen'], onepiece:['shoulder','bust','underbust','waist','hips','full'] };
+const TNAME={top:'a top',bottom:'a bottom',onepiece:'a one-piece'};
+/* figure geometry (group coords) : [kind, coords, label, labelPos] */
+const G={
+  shoulder:{h:[98,202,106], lab:[92,102,'end']},
+  bust:{h:[88,212,165], lab:[218,169,'start']},
+  underbust:{h:[94,206,192], lab:[88,196,'end']},
+  waist:{h:[108,192,236], lab:[200,240,'start']},
+  hips:{h:[94,206,292], lab:[88,296,'end']},
+  thigh:{h:[114,148,380], lab:[108,384,'end']},
+  toplen:{v:[262,106,290], lab:[256,198]},
+  rise:{v:[238,236,345], lab:[232,290]},
+  inseam:{v:[150,345,545], lab:[144,445]},
+  botlen:{v:[40,236,545], lab:[34,390]},
+  full:{v:[40,106,545], lab:[34,325]}
+};
+function figure(type){
+  const show=TYPES[type]||[];
+  const lines=Object.keys(G).map(k=>{
+    const g=G[k], on=show.includes(k); let l='';
+    if(g.h){ const [a,b,y]=g.h; l=`<line class="m" x1="${a}" y1="${y}" x2="${b}" y2="${y}"/><line class="tick" x1="${a}" y1="${y-6}" x2="${a}" y2="${y+6}"/><line class="tick" x1="${b}" y1="${y-6}" x2="${b}" y2="${y+6}"/><text x="${g.lab[0]}" y="${g.lab[1]}" text-anchor="${g.lab[2]}">${FIELDS[k][0].replace(' (band)','')}</text>`; }
+    else { const [x,a,b]=g.v; l=`<line class="m" x1="${x}" y1="${a}" x2="${x}" y2="${b}"/><line class="tick" x1="${x-6}" y1="${a}" x2="${x+6}" y2="${a}"/><line class="tick" x1="${x-6}" y1="${b}" x2="${x+6}" y2="${b}"/><text transform="translate(${g.lab[0]} ${g.lab[1]}) rotate(-90)" text-anchor="middle">${FIELDS[k][0]}</text>`; }
+    return `<g class="ml ${on?'':'hide'}" id="ml-${k}">${l}</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 360 570" role="img" aria-label="Body outline showing where to measure"><g transform="translate(30 0)">
+    <circle class="body" cx="150" cy="52" r="26"/>
+    <path class="body" d="M122 98 L98 110 Q90 114 92 126 L96 160 Q98 180 108 196 Q116 214 112 236 Q100 262 98 292 Q100 318 112 335 L116 470 L112 545 L136 545 L146 360 L150 345 L154 360 L164 545 L188 545 L184 470 L188 335 Q200 318 202 292 Q200 262 188 236 Q184 214 192 196 Q202 180 204 160 L208 126 Q210 114 202 110 L178 98 Q164 108 150 108 Q136 108 122 98 Z"/>
+    ${lines}</g></svg>`;
+}
 
-function draw(){
-  const pv=$('#pv'); pv.innerHTML=flatSVG({color:D.color,pattern:D.pat,depth:D.neck,flare:D.hem,slit:D.slit,label:'Sketch of your custom top'});
-  pv.classList.remove('pv'); void pv.offsetWidth; pv.classList.add('pv');
-  $('#pvCap').textContent=D.cname+' · '+(OPT.pat.find(o=>o[1]===D.pat)[0]);
+/* ── wizard ── */
+const W={step:1,files:[],type:null,fab:null,unit:'cm'};
+const N=6;
+const panes=()=>$$('.wp');
+function show(n,dir,quiet){
+  W.step=n;
+  panes().forEach(p=>{ const on=+p.dataset.step===n; p.classList.toggle('on',on); p.classList.toggle('back',on&&dir<0); });
+  $('#plab').textContent=`question ${n} of ${N}`;
+  $$('#pbar i').forEach((b,i)=>b.classList.toggle('on',i<n));
+  $('#back').style.visibility=n>1?'visible':'hidden';
+  $('#next').textContent=n===N?'send to saro':'next';
+  if(n===3) renderMeasure();
+  if(!quiet) $('#wiz').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
-function radios(id,key,list){
-  const el=$(id); el.innerHTML=list.map(([t,v],i)=>`<button type="button" class="opt2" role="radio" aria-checked="${D[key]===v}" data-i="${i}">${t}</button>`).join('');
-  $$('.opt2',el).forEach(b=>b.addEventListener('click',()=>{ D[key]=list[+b.dataset.i][1]; $$('.opt2',el).forEach(x=>x.setAttribute('aria-checked',x===b)); draw(); }));
+function renderMeasure(){
+  const t=W.type, list=TYPES[t];
+  $('#m-title').textContent=`your measurements for ${TNAME[t]}`;
+  const bra = (t==='top'||t==='onepiece');
+  const prev={}; $$('#mfields [data-k]').forEach(i=>prev[i.dataset.k]=i.value);
+  $('#mfields').innerHTML = list.map(k=>`<div class="field"><label for="m-${k}">${FIELDS[k][0]}<em>${FIELDS[k][1]}</em></label><input id="m-${k}" data-k="${k}" inputmode="decimal" placeholder="${W.unit}" value="${prev[k]||''}"></div>`).join('')
+   + (bra?`<div class="field"><label for="m-band">bra band size<em>if you know it</em></label><select id="m-band" data-k="band"><option value="">–</option>${SHOP.bands.map(b=>`<option${prev.band==b?' selected':''}>${b}</option>`).join('')}</select></div>
+           <div class="field"><label for="m-cup">bra cup size<em>if you know it</em></label><select id="m-cup" data-k="cup"><option value="">–</option>${SHOP.cups.map(b=>`<option${prev.cup==b?' selected':''}>${b}</option>`).join('')}</select></div>`:'');
+  $('#mfig').innerHTML=figure(t);
+  $$('#mfields input').forEach(i=>{
+    const g=()=>$('#ml-'+i.dataset.k);
+    i.addEventListener('focus',()=>g()&&g().classList.add('act')); i.addEventListener('blur',()=>g()&&g().classList.remove('act'));
+  });
+  $$('#mfields select').forEach(s=>{ const hl=id=>{ const g=$('#ml-underbust'); g&&g.classList.toggle('act',id); }; s.addEventListener('focus',()=>hl(1)); s.addEventListener('blur',()=>hl(0)); });
 }
-function buildDots(){
-  const el=$('#dots');
-  el.innerHTML=COLOURS.map(([n,h])=>`<button type="button" class="dotc" role="radio" aria-checked="${h===D.color}" aria-label="${n}" title="${n}" data-h="${h}" data-n="${n}" style="background:${h}"></button>`).join('')+
-   `<label class="dotc pick" title="pick any colour" aria-label="Pick any colour"><input type="color" id="cpick" value="#76855B"></label>`;
-  const sel=b=>{ $$('.dotc',el).forEach(x=>x.setAttribute('aria-checked',x===b)); };
-  $$('.dotc[data-h]',el).forEach(b=>b.addEventListener('click',()=>{ D.color=b.dataset.h; D.cname=b.dataset.n; sel(b); draw(); }));
-  $('#cpick').addEventListener('input',e=>{ D.color=e.target.value; D.cname='custom '+e.target.value; $$('.dotc',el).forEach(x=>x.setAttribute('aria-checked',false)); e.target.parentElement.setAttribute('aria-checked',true); draw(); });
+function setUnit(u){
+  W.unit=u; $('#uCm').setAttribute('aria-pressed',u==='cm'); $('#uIn').setAttribute('aria-pressed',u==='in');
+  $$('#mfields input').forEach(i=>i.placeholder=u);
+}
+function err(id,msg){ const e=$('#'+id); if(e) e.textContent=msg||''; }
+function validate(n){
+  if(n===2){ if(!W.type){ err('e2','pick one to continue.'); return false; } err('e2'); }
+  if(n===4){ if(!W.fab){ err('e4','pick one to continue.'); return false; } err('e4'); }
+  if(n===5){ if(!$('#date').value&&!$('#norush').checked){ err('e5','add a date, or tick "no rush".'); return false; } err('e5'); }
+  if(n===6){ let ok=true; ['name','contact'].forEach(id=>{ const el=$('#'+id), bad=$(`.bad[data-for="${id}"]`), v=!!el.value.trim(); bad.textContent=v?'':'needed so saro can reply.'; if(!v&&ok)el.focus(); ok=ok&&v; }); return ok; }
+  return true;
+}
+function brief(){
+  const g=id=>$('#'+id).value.trim();
+  const m=$$('#mfields [data-k]').filter(i=>i.value.trim()).map(i=>{ const k=i.dataset.k; if(k==='band'||k==='cup') return null; return `  ${FIELDS[k][0]}: ${i.value.trim()} ${W.unit}`; }).filter(Boolean);
+  const bra=[g('m-band'),g('m-cup')].every(Boolean)?`\n  bra size: ${g('m-band')}${g('m-cup')}`:'';
+  return ['custom order request',
+   `name: ${g('name')}`,`contact: ${g('contact')}`,
+   `making: ${TNAME[W.type]}`,
+   `measurements (${W.unit}):\n${m.join('\n')||'  -'}${bra}`,
+   `fabric: ${W.fab==='source'?'saro to source':'i have fabric to repurpose'}${g('fabnote')?' - '+g('fabnote'):''}`,
+   `deadline: ${$('#norush').checked?'no rush':g('date')}`,
+   `pinterest link: ${g('link')||'-'}`,`inspo pictures: ${W.files.length?W.files.length+" (i'll send them in this chat)":'none'}`,
+   `other specifics: ${g('notes')||'-'}`].join('\n');
+}
+async function send(){
+  const txt=brief(), btn=$('#next'); btn.disabled=true; btn.textContent='sending…';
+  const done=(msg,bt)=>{ $$('.wp,.wprog,.wnav').forEach(x=>x.style.display='none'); $('#sentMsg').textContent=msg; $('#sentBtn').textContent=bt; $('#sent').classList.add('on'); $('#wiz').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); setTimeout(()=>{ const r=$('#sent').getBoundingClientRect(); loops(r.left+r.width/2,r.top+70,16); },500); };
+  if(SHOP.formEndpoint){
+    try{ const fd=new FormData(); fd.append('brief',txt); fd.append('name',$('#name').value); fd.append('contact',$('#contact').value); W.files.forEach((f,i)=>fd.append('inspo'+(i+1),f));
+      const r=await fetch(SHOP.formEndpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}}); if(!r.ok) throw 0;
+      done('your answers are on their way to saro. expect a reply soon.','say hi on instagram'); return; }catch(_){}
+  }
+  const open=()=>{ done('your answers are copied. open the dm, paste them in, and attach your inspo pictures. saro will take it from there.','open the dm'); window.open(IG_DM,'_blank','noopener'); };
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(open,open);
 }
 
 /* inspo upload */
-function addFiles(list){
-  for(const f of list){ if(!f.type.startsWith('image/')) continue; if(files.length>=6){ toast('that\'s 6, the max ✦'); break; } files.push(f); }
-  renderThumbs();
-}
+function addFiles(list){ for(const f of list){ if(!f.type.startsWith('image/'))continue; if(W.files.length>=6){ toast("that's 6, the max ✦"); break; } W.files.push(f); } renderThumbs(); }
 function renderThumbs(){
-  $('#thumbs2').innerHTML=files.map((f,i)=>`<div class="th2"><img src="${URL.createObjectURL(f)}" alt="Inspo ${i+1}"><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
-  $$('#thumbs2 button').forEach(b=>b.addEventListener('click',()=>{ files.splice(+b.dataset.i,1); renderThumbs(); }));
-}
-function initDrop(){
-  const d=$('#drop'), inp=$('#files');
-  inp.addEventListener('change',()=>{ addFiles(inp.files); inp.value=''; });
-  ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{ e.preventDefault(); d.classList.add('over'); }));
-  ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{ e.preventDefault(); d.classList.remove('over'); }));
-  d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-}
-
-/* submit */
-function brief(){
-  const g=id=>$('#'+id).value.trim();
-  const neck=OPT.neck.find(o=>o[1]===D.neck)[0], hem=D.hem?'flared':'straight';
-  return [`custom order request`,
-    `name: ${g('name')}`,`contact: ${g('contact')}`,`making: ${$('#what').value}`,
-    `my sketch: ${D.cname} (${D.color}), ${OPT.pat.find(o=>o[1]===D.pat)[0]}, ${neck} neckline, ${hem} hem, ${D.slit?'with side slit':'no slit'}`,
-    `size: ${g('size')||'-'}`,`need by: ${g('date')||'-'}`,`budget: ${g('budget')||'-'}`,
-    `inspo link: ${g('link')||'-'}`,`inspo pictures: ${files.length?files.length+' (i\'ll send them in this chat)':'none'}`,
-    `notes: ${g('notes')||'-'}`].join('\n');
-}
-function validate(){
-  let ok=true; const need=['name','contact'];
-  need.forEach(id=>{ const el=$('#'+id), bad=$(`.bad[data-for="${id}"]`); const v=!!el.value.trim(); bad.textContent=v?'':'this one is needed so i can reply.'; if(!v&&ok){ el.focus(); } ok=ok&&v; });
-  return ok;
-}
-function initForm(){
-  $('#form').addEventListener('submit',async e=>{
-    e.preventDefault(); if(!validate()) return;
-    const txt=brief(); const btn=$('#send'); btn.disabled=true; btn.textContent='sending…';
-    const show=(msg,btnTxt)=>{ $$('#form .fset').forEach(f=>f.style.display='none'); $('#sentMsg').textContent=msg; $('#sentBtn').textContent=btnTxt; $('#sent').classList.add('on'); $('#sent').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); const r=$('#sent').getBoundingClientRect(); loops(r.left+r.width/2,r.top+60,16); };
-    if(SHOP.formEndpoint){
-      try{
-        const fd=new FormData(); fd.append('brief',txt); fd.append('name',$('#name').value); fd.append('contact',$('#contact').value); files.forEach((f,i)=>fd.append('inspo'+(i+1),f));
-        const r=await fetch(SHOP.formEndpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});
-        if(!r.ok) throw 0; show('your idea is on its way to saro. expect a reply soon.','say hi on instagram'); return;
-      }catch(_){ /* fall through to dm */ }
-    }
-    const done=()=>{ show('your brief is copied. open the dm, paste it in, and attach your inspo pictures. saro will take it from there.','open the dm'); window.open(IG_DM,'_blank','noopener'); };
-    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done,done);
-  });
-  if(!SHOP.formEndpoint) return;
-  $('#sendHint').textContent='your brief and pictures go straight to saro, who will reply by instagram or phone.';
+  $('#thumbs2').innerHTML=W.files.map((f,i)=>`<div class="th2"><img src="${URL.createObjectURL(f)}" alt="Inspo ${i+1}"><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+  $$('#thumbs2 button').forEach(b=>b.addEventListener('click',()=>{ W.files.splice(+b.dataset.i,1); renderThumbs(); }));
 }
 
 window.pageInit=()=>{
-  buildDots(); radios('#optPat','pat',OPT.pat); radios('#optNeck','neck',OPT.neck); radios('#optHem','hem',OPT.hem); radios('#optSlit','slit',OPT.slit);
-  initDrop(); initForm(); draw();
+  $('#pbar').innerHTML=Array.from({length:N},()=>'<i></i>').join(''); show(1,1,true);
+  const d=$('#drop'), inp=$('#files');
+  inp.addEventListener('change',()=>{ addFiles(inp.files); inp.value=''; });
+  ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over');}));
+  ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over');}));
+  d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+  $$('#types .tcard').forEach(b=>b.addEventListener('click',()=>{ W.type=b.dataset.t; $$('#types .tcard').forEach(x=>x.setAttribute('aria-checked',x===b)); err('e2'); }));
+  $$('#fabs .tcard').forEach(b=>b.addEventListener('click',()=>{ W.fab=b.dataset.f; $$('#fabs .tcard').forEach(x=>x.setAttribute('aria-checked',x===b)); err('e4');
+    $('#fabLab').textContent=W.fab==='source'?'colours, feel, anything you have in mind':'tell saro about your fabric (what it is, how much you have)';
+    $('#fabnote').placeholder=W.fab==='source'?'e.g. soft linen in a warm cream…':'e.g. an old cotton saree, about 5 metres…'; }));
+  $('#uCm').addEventListener('click',()=>setUnit('cm')); $('#uIn').addEventListener('click',()=>setUnit('in'));
+  $('#norush').addEventListener('change',()=>err('e5'));
+  $('#back').addEventListener('click',()=>{ if(W.step>1) show(W.step-1,-1); });
+  $('#wiz').addEventListener('submit',e=>{ e.preventDefault(); if(!validate(W.step)) return; if(W.step<N){ show(W.step+1,1); } else send(); });
+  if(SHOP.formEndpoint) $('#sendHint').textContent='your answers and pictures go straight to saro, who will reply by instagram or phone.';
 };
 </script>
 </body>

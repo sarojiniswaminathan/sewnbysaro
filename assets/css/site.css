@@ -506,3 +506,105 @@ footer .th-b{width:min(70vw,420px);left:-30px;bottom:-30px}
   .cloth{max-width:440px}
 }
 @media (max-width:640px){.two{grid-template-columns:1fr}}
+
+/* ═════════ shop page: everything follows the top's colours ═════════ */
+body[data-page="shop"]{background:color-mix(in srgb,var(--tint) 42%,var(--cream));transition:background-color .9s}
+body[data-page="shop"] nav.top{background:var(--cream);border-bottom-color:var(--accent)}
+body[data-page="shop"] .display,body[data-page="shop"] .script.name,body[data-page="shop"] .h1,body[data-page="shop"] .h2{color:var(--support)}
+body[data-page="shop"] .btn,body[data-page="shop"] .bag-btn{background:var(--support);color:var(--cream)}
+body[data-page="shop"] .btn:hover,body[data-page="shop"] .bag-btn:hover{background:var(--brown)}
+body[data-page="shop"] .btn.ghost{background:transparent;color:var(--support);box-shadow:inset 0 0 0 2px var(--support)}
+body[data-page="shop"] .btn.ghost:hover{background:var(--support);color:var(--cream)}
+body[data-page="shop"] .size{box-shadow:inset 0 0 0 2px var(--support);color:var(--support)}
+body[data-page="shop"] .size:hover{background:var(--tint)}
+body[data-page="shop"] .size[aria-checked="true"]{background:var(--support);color:var(--cream)}
+body[data-page="shop"] .sw[aria-checked="true"] .ring::after{border-color:var(--support)}
+body[data-page="shop"] .thumb[aria-current="true"]{box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--support)}
+body[data-page="shop"] .arrow{box-shadow:0 4px 0 -1px var(--product)}
+body[data-page="shop"] .arrow:hover{background:var(--support)}
+body[data-page="shop"] .count,body[data-page="shop"] .flatflag{background:var(--support);color:var(--cream)}
+body[data-page="shop"] .stage{background:var(--tint)}
+body[data-page="shop"] .buy .price{color:var(--support)}
+body[data-page="shop"] .vals{background:color-mix(in srgb,var(--accent) 38%,var(--cream))}
+body[data-page="shop"] .quiz{background:color-mix(in srgb,var(--tint) 55%,var(--cream))}
+body[data-page="shop"] .opt{box-shadow:inset 0 0 0 2px var(--support);color:var(--support)}
+body[data-page="shop"] .opt:hover{background:var(--support);color:var(--cream)}
+body[data-page="shop"] .step i.on{border-color:var(--support)}
+body[data-page="shop"] .care{background:transparent}
+body[data-page="shop"] .care-board{background:color-mix(in srgb,var(--accent) 38%,var(--cream))}
+body[data-page="shop"] .care-board .tog button[aria-pressed="true"]{background:var(--support)}
+body[data-page="shop"] .ico .cap{color:var(--support)}
+body[data-page="shop"] .nc{background:color-mix(in srgb,var(--tint) 40%,#fff)}
+body[data-page="shop"] .nc .ph{background:var(--tint)}
+body[data-page="shop"] .chk{color:var(--support)}
+body[data-page="shop"] details.acc summary{color:var(--support)}
+body[data-page="shop"] details.acc li::before{background:var(--product)}
+body[data-page="shop"] footer{background:var(--support);transition:background-color .9s}
+body[data-page="shop"] footer .ig{color:var(--tint)}
+body[data-page="shop"] .band{border-radius:12px}
+body[data-page="shop"] #toast{background:var(--support);box-shadow:0 8px 0 -2px var(--product)}
+body[data-page="shop"] #stitch{background:repeating-linear-gradient(90deg,var(--product) 0 10px,transparent 10px 17px)}
+body[data-page="shop"] ::selection{background:var(--accent);color:var(--brown)}
+.size b{font-weight:700}
+
+/* ═════════ custom: one-question-at-a-time wizard ═════════ */
+.wiz{max-width:1060px;margin:48px auto 0;background:color-mix(in srgb,var(--tint) 55%,var(--cream));border-radius:36px;padding:clamp(24px,4.5vw,56px);position:relative;overflow:hidden;transition:background .9s}
+.wprog{display:flex;align-items:center;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.wprog .lab{font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--support);white-space:nowrap}
+.wbar{display:flex;gap:8px;flex:1;min-width:160px}
+.wbar i{flex:1;height:0;border-top:4px dashed var(--accent);transition:border-color .4s,border-top-style .4s}
+.wbar i.on{border-top-style:solid;border-color:var(--brown)}
+.wp{display:none}
+.wp.on{display:block;animation:wslide .55s var(--ease)}
+.wp.back.on{animation-name:wslideb}
+@keyframes wslide{from{opacity:0;translate:40px 0}}
+@keyframes wslideb{from{opacity:0;translate:-40px 0}}
+.wq{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.wq .num{font-family:var(--script);font-size:64px;line-height:1;color:var(--support)}
+.wq h2{font-weight:700;font-size:clamp(30px,3.8vw,46px);line-height:1.08}
+.wsub{font-size:20px;font-style:italic;margin:0 0 26px;max-width:36em}
+.typecards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{border-radius:24px;background:var(--cream);padding:26px 18px 22px;text-align:center;box-shadow:inset 0 0 0 2px var(--brown);transition:all .35s var(--ease)}
+.tcard:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:inset 0 0 0 2px var(--brown),0 14px 0 -8px var(--accent)}
+.tcard[aria-checked="true"]{background:var(--brown);color:var(--cream)}
+.tcard svg{width:84px;height:84px;margin:0 auto 12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tcard .script{font-size:42px;line-height:1;display:block}
+.tcard small{display:block;font-size:17px;margin-top:6px;font-style:italic}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+.mfig{background:var(--cream);border-radius:28px;padding:14px;position:sticky;top:96px}
+.mfig svg{width:100%;height:auto}
+.mfig .body{fill:var(--tint);stroke:var(--brown);stroke-width:2.4;stroke-linejoin:round;transition:fill .9s}
+.mfig .ml line.m,.mfig .ml path.m{stroke:var(--support);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:6 6;transition:all .25s}
+.mfig .ml text{font-family:var(--serif);font-weight:700;font-size:15px;fill:var(--support);transition:fill .25s}
+.mfig .ml .tick{stroke:var(--support);stroke-width:2.6;stroke-linecap:round}
+.mfig .ml.hide{display:none}
+.mfig .ml.act line.m,.mfig .ml.act path.m{stroke:var(--brown);stroke-width:4.2;stroke-dasharray:none}
+.mfig .ml.act text{fill:var(--brown);font-size:17px}
+.mfig .ml.act .tick{stroke:var(--brown)}
+.mfig .cap{font-size:16px;font-style:italic;text-align:center;margin-top:6px}
+.unit{display:inline-flex;gap:4px;padding:4px;background:var(--cream);border-radius:999px;margin-bottom:18px}
+.unit button{padding:7px 18px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase}
+.unit button[aria-pressed="true"]{background:var(--brown);color:var(--cream)}
+.mfields{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.mfields .field{margin-bottom:12px}
+.mfields .field.full{grid-column:1/-1}
+.mfields .field label{letter-spacing:.08em;text-transform:none;font-size:17px;font-weight:700;color:var(--brown)}
+.mfields .field label em{display:block;font-weight:500;font-size:15px;color:var(--support)}
+.fabcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.fabcards .tcard{text-align:left;padding:24px}
+.fabcards .tcard .script{font-size:36px}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+.wnav .btn[disabled]{opacity:.4;pointer-events:none}
+.wnav .skip{font-style:italic;font-size:18px;text-decoration:underline;background:none}
+.werr{color:#8a2a1a;font-style:italic;min-height:1.4em;margin-top:10px;font-size:18px}
+.chkrow{display:flex;gap:12px;align-items:center;font-weight:600;font-size:19px;margin-top:6px;cursor:pointer}
+.chkrow input{width:22px;height:22px;accent-color:var(--support)}
+.dmbig{margin-top:clamp(56px,8vw,96px);background:var(--brown);color:var(--cream);border-radius:36px;padding:clamp(32px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.dmbig .display{color:var(--cream);margin-bottom:12px}
+.dmbig p{max-width:28em;margin:0 auto 26px;font-size:21px}
+.dmbig .btn{background:var(--cream);color:var(--brown)}
+.dmbig .btn:hover{background:var(--accent)}
+.dmbig .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.dmbig .btn.ghost:hover{background:var(--cream);color:var(--brown)}
+.dmbig .cta-row{justify-content:center}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}.mfig{position:relative;top:0;max-width:360px;margin:0 auto;order:-1}.typecards,.fabcards{grid-template-columns:1fr}.mfields{grid-template-columns:1fr}}

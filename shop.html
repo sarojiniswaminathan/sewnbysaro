@@ -51,8 +51,12 @@
         </div>
 
         <div class="block">
-          <div class="label"><span>size</span><small>not sure? <a href="custom.html">ask saro</a></small></div>
-          <div class="sizes" role="radiogroup" aria-label="Size" id="sizes"></div>
+          <div class="label"><span>band size</span><small>measured under the bust</small></div>
+          <div class="sizes" role="radiogroup" aria-label="Band size" id="bands"></div>
+        </div>
+        <div class="block">
+          <div class="label"><span>cup size</span><small id="sizeOut">not sure? <a href="custom.html">ask saro</a></small></div>
+          <div class="sizes" role="radiogroup" aria-label="Cup size" id="cups"></div>
         </div>
 
         <div class="cta">
@@ -224,8 +228,12 @@ function buildSwatches(){
   $('#swatches').innerHTML=Object.entries(SHOP.colours).map(([k,c])=>
    `<button class="sw" role="radio" aria-checked="${k===state.colour}" data-k="${k}" aria-label="${c.name}"><span class="ring"><span class="chip chip-${k}"><i></i></span></span><span class="nm">${c.name}</span></button>`).join('');
   $$('.sw').forEach(b=>b.addEventListener('click',e=>pick(b.dataset.k,e)));
-  $('#sizes').innerHTML=SHOP.sizes.map(s=>`<button class="size" role="radio" aria-checked="false" data-s="${s}">${s}</button>`).join('');
-  $$('.size').forEach(b=>b.addEventListener('click',()=>{ state.size=b.dataset.s; $$('.size').forEach(x=>x.setAttribute('aria-checked',x===b)); $('#err').textContent=''; }));
+  $('#bands').innerHTML=SHOP.bands.map(s=>`<button class="size" role="radio" aria-checked="false" data-b="${s}">${s}</button>`).join('');
+  $('#cups').innerHTML=SHOP.cups.map(s=>`<button class="size" role="radio" aria-checked="false" data-c="${s}">${s}</button>`).join('');
+  const upd=()=>{ state.size = (band&&cup)? band+cup : null; $('#sizeOut').innerHTML = state.size ? `your size: <b>${state.size}</b>` : 'not sure? <a href="custom.html">ask saro</a>'; $('#err').textContent=''; };
+  let band=null,cup=null;
+  $$('#bands .size').forEach(b=>b.addEventListener('click',()=>{ band=b.dataset.b; $$('#bands .size').forEach(x=>x.setAttribute('aria-checked',x===b)); upd(); }));
+  $$('#cups .size').forEach(b=>b.addEventListener('click',()=>{ cup=b.dataset.c; $$('#cups .size').forEach(x=>x.setAttribute('aria-checked',x===b)); upd(); }));
 }
 function pick(k,e,scroll){
   const changed = k!==state.colour;
@@ -304,13 +312,13 @@ function flyToBag(){
 }
 function initAdd(){
   $('#add').addEventListener('click',e=>{
-    if(!state.size){ $('#err').textContent='pick a size first.'; const s=$('#sizes'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); return; }
+    if(!state.size){ $('#err').textContent='pick a band and cup size first.'; const s=$('.buy .block:nth-of-type(3)')||$('#bands'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); return; }
     const ex=state.bag.find(b=>b.colour===state.colour&&b.size===state.size);
     if(ex) ex.qty++; else state.bag.push({colour:state.colour,size:state.size,qty:1});
     save(); renderBag();
     const bb=$('.bag-btn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
     flyToBag(); const r=e.currentTarget.getBoundingClientRect(); loops(r.left+r.width/2,r.top+r.height/2,14);
-    toast(`added ${SHOP.colours[state.colour].name}, size ${state.size.toUpperCase()} ✦`);
+    toast(`added ${SHOP.colours[state.colour].name}, size ${state.size} ✦`);
   });
   $('#fabLinen').addEventListener('click',()=>careRender('linen',true));
   $('#fabPoplin').addEventListener('click',()=>careRender('poplin',true));
