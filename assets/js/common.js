@@ -27,16 +27,19 @@ const SHOP = {
              hand:'crisp cotton poplin, cut and sewn by hand, that gets softer every time it is washed.' },
     /* marigold fabric + care: confirm with Saro (using linen care for now) */
     marigold:{ name:'marigold', full:'the marigold everything halter', fabric:'linen', price:1299,
-             photos:['marigold-1','marigold-2'], flat:null,
+             photos:['marigold-1','marigold-2'], flat:'flat-marigold',
              card:'every seam on this top was sewn by hand. thank you for giving it a home.',
              cnote:'each piece is cut and sewn by hand, so the weave and finish vary a little from piece to piece.',
              hand:'cut and sewn by hand in a warm, textured weave that catches the light differently on everyone.' }
   }
 };
+/* Thread swirls: smooth curves only. Each one starts exactly on an edge of its box,
+   and the pages pin that box to the page edge, so the thread always grows out of an edge. */
 const THREADS = {
-  tr:{w:140,h:329,d:"M134.0 6.0C128.8 6.8 112.3 8.2 103.0 11.0C93.7 13.8 86.0 17.2 78.0 23.0C70.0 28.8 60.2 39.8 55.0 46.0C49.8 52.2 48.8 55.2 47.0 60.0C45.2 64.8 45.0 72.0 44.0 75.0C43.0 78.0 41.2 73.0 41.0 78.0C40.8 83.0 41.7 98.3 43.0 105.0C44.3 111.7 46.0 113.8 49.0 118.0C52.0 122.2 57.5 127.2 61.0 130.0C64.5 132.8 66.5 133.8 70.0 135.0C73.5 136.2 77.5 137.3 82.0 137.0C86.5 136.7 93.2 135.3 97.0 133.0C100.8 130.7 103.5 126.8 105.0 123.0C106.5 119.2 106.2 113.2 106.0 110.0C105.8 106.8 105.0 106.3 104.0 104.0C103.0 101.7 102.5 99.2 100.0 96.0C97.5 92.8 93.8 88.3 89.0 85.0C84.2 81.7 78.3 77.8 71.0 76.0C63.7 74.2 51.2 73.5 45.0 74.0C38.8 74.5 38.3 75.7 34.0 79.0C29.7 82.3 22.7 89.2 19.0 94.0C15.3 98.8 14.2 100.3 12.0 108.0C9.8 115.7 7.0 128.3 6.0 140.0C5.0 151.7 5.3 166.0 6.0 178.0C6.7 190.0 7.3 197.3 10.0 212.0C12.7 226.7 16.5 247.5 22.0 266.0C27.5 284.5 39.5 313.5 43.0 323.0"},
-  bl:{w:594,h:148,d:"M6.0 49.0C9.5 47.7 20.5 42.8 27.0 41.0C33.5 39.2 35.0 38.2 45.0 38.0C55.0 37.8 73.5 37.5 87.0 40.0C100.5 42.5 109.8 46.0 126.0 53.0C142.2 60.0 168.7 75.0 184.0 82.0C199.3 89.0 206.8 91.8 218.0 95.0C229.2 98.2 241.2 100.2 251.0 101.0C260.8 101.8 267.5 101.5 277.0 100.0C286.5 98.5 299.2 95.0 308.0 92.0C316.8 89.0 323.2 85.7 330.0 82.0C336.8 78.3 343.0 74.7 349.0 70.0C355.0 65.3 361.3 60.3 366.0 54.0C370.7 47.7 375.2 37.5 377.0 32.0C378.8 26.5 378.5 25.0 377.0 21.0C375.5 17.0 371.0 10.5 368.0 8.0C365.0 5.5 363.0 5.7 359.0 6.0C355.0 6.3 349.0 7.0 344.0 10.0C339.0 13.0 332.0 20.3 329.0 24.0C326.0 27.7 326.3 27.8 326.0 32.0C325.7 36.2 324.5 41.8 327.0 49.0C329.5 56.2 335.2 67.3 341.0 75.0C346.8 82.7 354.8 89.2 362.0 95.0C369.2 100.8 372.8 104.2 384.0 110.0C395.2 115.8 414.3 125.0 429.0 130.0C443.7 135.0 454.8 138.0 472.0 140.0C489.2 142.0 515.7 142.5 532.0 142.0C548.3 141.5 560.7 138.7 570.0 137.0C579.3 135.3 585.0 132.8 588.0 132.0"}
+  tr:{w:300,h:360,d:"M300 22C238 26 172 52 150 122C137 166 150 214 178 232C210 252 242 214 224 178C208 148 160 160 150 198C140 238 150 296 172 358"},
+  bl:{w:600,h:170,d:"M0 62C60 30 132 30 202 72C272 112 342 120 402 98C452 80 484 42 472 24C463 8 430 10 422 32C412 62 450 102 502 124C542 140 576 146 600 138"}
 };
+const SBS_VERSION = '4';
 const IG_URL = 'https://www.instagram.com/sewnbysaro';
 const IG_DM  = 'https://ig.me/m/sewnbysaro';
 /* ═════════════════════════════════ */
@@ -138,13 +141,18 @@ function flatSVG(o){
 
 /* ── page chrome: nav, footer, bag ── */
 const IG_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>';
+function versionCheck(){
+  const m=document.querySelector('meta[name="sbs-version"]');
+  if(!m||m.content!==SBS_VERSION){ document.body.insertAdjacentHTML('afterbegin','<div style="position:relative;z-index:200;background:#9a4414;color:#fff;padding:10px 16px;text-align:center;font:600 16px Georgia,serif">some site files are out of date. re-upload every file from the latest zip, then hard-refresh (ctrl/cmd + shift + R).</div>'); }
+}
 function mountChrome(){
+  versionCheck();
   const page=document.body.dataset.page||'home';
   const cur=p=>page===p?' aria-current="page"':'';
   document.body.insertAdjacentHTML('afterbegin',`
   <div id="stitch" aria-hidden="true"></div><div id="bloom" aria-hidden="true"></div><canvas id="trail" aria-hidden="true"></canvas>
   <nav class="top" aria-label="main"><div class="wrap">
-    <a class="logo-link" href="index.html" aria-label="Sewn by Saro, home"><img src="assets/brand/logo.jpg" alt="Sewn by Saro" width="806" height="443"></a>
+    <a class="logo-link" href="index.html" aria-label="Sewn by Saro, home"><img src="assets/brand/logo.png" alt="Sewn by Saro" width="806" height="443"></a>
     <div class="links"><a href="index.html"${cur('home')}>about</a><a href="shop.html"${cur('shop')}>shop</a><a href="custom.html"${cur('custom')}>custom</a></div>
     <div class="nav-right">
       <button class="dot-theme" id="resetTheme" hidden aria-label="Back to the sage palette" title="back to sage"></button>
@@ -163,7 +171,7 @@ function mountChrome(){
     </div></footer>
   <div id="scrim"></div>
   <aside id="bag" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true">
-    <div class="hd"><img src="assets/brand/logo.jpg" alt="Sewn by Saro">
+    <div class="hd"><img src="assets/brand/logo.png" alt="Sewn by Saro">
       <button class="x" id="closeBag" aria-label="Close bag"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
     <div class="label">your bag</div><hr class="rule">
     <div class="items" id="items"></div>
@@ -220,53 +228,52 @@ function renderBag(){
   $('#checkout').disabled=!state.bag.length; $('#checkout').style.opacity=state.bag.length?1:.4;
 }
 
-/* ── chalk cursor: soft, smoothed, organic. no corners, just dust ── */
+/* ── chalk cursor: sticks exactly to the pointer, dusty and grainy like a stick of chalk ── */
 function chalkCursor(){
   if(reduce||matchMedia('(pointer:coarse)').matches) return;
   const c=$('#trail'), x=c.getContext('2d');
   let W=0,H=0; const rs=()=>{ W=innerWidth;H=innerHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }; rs(); addEventListener('resize',rs);
-  let tx=-999,ty=-999,sx=-999,sy=-999,lx=null,ly=null,seen=false,col='#8E9A8B',tick=0,t0=0;
+  let lx=null,ly=null,col='#8E9A8B',tick=0,run=0;
   const P=[];
-  addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; if(!seen){ seen=true; sx=tx; sy=ty; } },{passive:true});
-  const g=()=>{ let s=0; for(let i=0;i<4;i++) s+=Math.random(); return (s-2)/2; };  // soft gaussian-ish
-  function stamp(px,py,sp){
-    const w=Math.min(1,sp/18);
-    // soft smudge body (big, faint, round)
-    for(let i=0;i<2;i++) P.push({x:px+g()*3,y:py+g()*3,r:5+Math.random()*7+w*3,a:.045+Math.random()*.045,l:1,d:.011+Math.random()*.006,k:0});
-    // chalk grain
-    const n=9+Math.round(w*6);
-    for(let i=0;i<n;i++){ const a=Math.random()*6.283, d=Math.abs(g())*(6+w*5);
-      P.push({x:px+Math.cos(a)*d,y:py+Math.sin(a)*d,r:.5+Math.random()*1.5,a:.3+Math.random()*.55,l:1,d:.014+Math.random()*.014,k:Math.random()<.14?2:1}); }
+  const g=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
+  function stamp(px,py){
+    run+=2;
+    const press=.55+.45*Math.sin(run/23)*Math.sin(run/9.7);          // chalk skips a little as it drags
+    if(press<.18) return;
+    const n=Math.round(9+press*12);
+    for(let i=0;i<n;i++){
+      const a=Math.random()*6.283, d=Math.abs(g())*(2.2+press*2.6);
+      P.push({x:px+Math.cos(a)*d,y:py+Math.sin(a)*d,r:.45+Math.random()*1.35,a:.4+Math.random()*.5,l:1,d:.017+Math.random()*.018,k:Math.random()<.13?2:1});
+    }
+    if(Math.random()<.5) P.push({x:px+g()*2,y:py+g()*2,r:1.6+Math.random()*1.4,a:.22,l:1,d:.02+Math.random()*.012,k:1}); // crumbs
   }
-  (function loop(now){
+  function seg(x1,y1){
+    if(lx===null){ lx=x1; ly=y1; }
+    const d=Math.hypot(x1-lx,y1-ly), steps=Math.max(1,Math.ceil(d/1.6));
+    for(let i=1;i<=steps;i++) stamp(lx+(x1-lx)*i/steps, ly+(y1-ly)*i/steps);
+    lx=x1; ly=y1;
+  }
+  addEventListener('pointermove',e=>{ const ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; (ev.length?ev:[e]).forEach(q=>seg(q.clientX,q.clientY)); },{passive:true});
+  document.addEventListener('pointerleave',()=>{ lx=null; });
+  (function loop(){
     x.clearRect(0,0,W,H);
     if(tick++%8===0) col=getComputedStyle(root).getPropertyValue('--accent').trim()||col;
-    if(seen){
-      sx+=(tx-sx)*.2; sy+=(ty-sy)*.2;                              // smoothing = no sharp turns
-      const wob=Math.sin(now/230)*1.6, wob2=Math.cos(now/310)*1.6;
-      const px=sx+wob, py=sy+wob2;
-      if(lx!==null){
-        const dist=Math.hypot(px-lx,py-ly);
-        if(dist>1.2){ const steps=Math.min(24,Math.ceil(dist/2.6)); for(let i=1;i<=steps;i++) stamp(lx+(px-lx)*i/steps,ly+(py-ly)*i/steps,dist); lx=px;ly=py; }
-      } else { lx=px; ly=py; }
-    }
     for(let i=P.length-1;i>=0;i--){
       const p=P[i]; p.l-=p.d; if(p.l<=0){ P.splice(i,1); continue; }
-      const a=p.a*p.l*p.l;
-      x.globalAlpha=a; x.fillStyle=p.k===2?'#342215':col;
-      x.beginPath(); x.arc(p.x,p.y,p.k===0?p.r*(1.1-p.l*.2):p.r,0,6.283); x.fill();
+      x.globalAlpha=p.a*p.l; x.fillStyle=p.k===2?'#342215':col;
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283); x.fill();
     }
     x.globalAlpha=1;
-    if(P.length>3200) P.splice(0,P.length-3200);
+    if(P.length>4000) P.splice(0,P.length-4000);
     requestAnimationFrame(loop);
-  })(0);
+  })();
 }
 
 /* marquee (optional) */
 function mountMarquee(){
   const el=$('#mq'); if(!el)return;
   const phr=['handmade, worn your way','every stripe lined up by hand','cut, sewn & finished','made for you','no two alike'];
-  const sq='<svg viewBox="0 0 42 18"><path d="M1 12C8 2 14 2 15 9s-6 8-4 2 14-10 18-4 8 3 12-2"/></svg>';
+  const sq='<i class="mdot" aria-hidden="true"></i>';
   const one=phr.map(p=>`<span>${p}${sq}</span>`).join(''); el.innerHTML=one+one;
 }
 

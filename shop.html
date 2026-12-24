@@ -7,7 +7,8 @@
 <meta name="description" content="Shop the everything halter in blue stripe, navy, cocoa and marigold. Cut, sewn and finished by hand.">
 <meta name="theme-color" content="#FDF4EB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%238E9A8B' stroke-width='5' stroke-dasharray='9 7' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css">
+<meta name="sbs-version" content="4">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body data-page="shop">
 <main id="top">
@@ -107,7 +108,7 @@
             <div class="label" id="ncLabel">the blue stripe everything halter</div>
             <p id="ncText">every stripe on this top was lined up by hand. thank you for giving it a home.</p>
             <div class="sig"><span>—</span><b>saro</b></div>
-            <div class="foot"><span class="ig">@sewnbysaro</span><img src="assets/brand/logo.jpg" alt="Sewn by Saro"></div>
+            <div class="foot"><span class="ig">@sewnbysaro</span><img src="assets/brand/logo.png" alt="Sewn by Saro"></div>
           </div>
         </div>
         <div class="nc back">
@@ -121,7 +122,7 @@
             <div class="script">care</div>
             <div class="label" id="ncFab">linen</div>
             <div id="ncCare"></div>
-            <img src="assets/brand/logo.jpg" alt="Sewn by Saro">
+            <img src="assets/brand/logo.png" alt="Sewn by Saro">
             <div class="ig">@sewnbysaro</div>
           </div>
         </div>
@@ -159,7 +160,7 @@
 </section>
 </main>
 
-<script src="assets/js/common.js"></script>
+<script src="assets/js/common.js?v=4"></script>
 <script>
 /* ── care icons, drawn to match the hang tag ── */
 const ICONS = {
@@ -325,7 +326,8 @@ function initAdd(){
 }
 
 window.pageInit=()=>{
-  initGallery(); buildSwatches(); renderProduct(true); initQuiz(); initNote(); initAdd();
+  /* each part starts on its own, so one problem can never take the others down */
+  [initGallery,buildSwatches,()=>renderProduct(true),initQuiz,initNote,initAdd].forEach(f=>{ try{ f(); }catch(e){ console.error('shop init',e); } });
   /* deep link: shop.html#navy picks that colour */
   const h=location.hash.slice(1); if(SHOP.colours[h]) pick(h,null);
 };
