@@ -50,8 +50,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
 /* bag + note persist across pages */
-const state = { colour:'stripe', slide:0, size:null, bag:[], note:{to:'',text:'',on:false} };
-try{ const s=JSON.parse(localStorage.getItem('sbs-bag')||'null'); if(s){ state.bag=(s.bag||[]).filter(b=>SHOP.colours[b.colour]); state.note=s.note||state.note; } }catch(e){}
+const state = { colour:'stripe', slide:0, size:null, bag:[], note:{to:'',text:'',on:true} };
+try{ const s=JSON.parse(localStorage.getItem('sbs-bag')||'null'); if(s){ state.bag=(s.bag||[]).filter(b=>SHOP.colours[b.colour]); if(s.note) state.note=Object.assign({to:'',text:'',on:true},s.note); } }catch(e){}
 const save = ()=>{ try{ localStorage.setItem('sbs-bag',JSON.stringify({bag:state.bag,note:state.note})); }catch(e){} };
 
 /* ── threads (traced from the brand book) ── */
@@ -152,7 +152,7 @@ function mountChrome(){
   document.body.insertAdjacentHTML('afterbegin',`
   <div id="stitch" aria-hidden="true"></div><div id="bloom" aria-hidden="true"></div><canvas id="trail" aria-hidden="true"></canvas>
   <nav class="top" aria-label="main"><div class="wrap">
-    <a class="logo-link" href="index.html" aria-label="Sewn by Saro, home"><img src="assets/brand/logo.png" alt="Sewn by Saro" width="806" height="443"></a>
+    <a class="logo-link" href="index.html" aria-label="Sewn by Saro, home"><img src="assets/brand/logo.png" alt="Sewn by Saro" width="806" style="height:auto"></a>
     <div class="links"><a href="index.html"${cur('home')}>about</a><a href="shop.html"${cur('shop')}>shop</a><a href="custom.html"${cur('custom')}>custom</a></div>
     <div class="nav-right">
       <button class="dot-theme" id="resetTheme" hidden aria-label="Back to the sage palette" title="back to sage"></button>
@@ -163,7 +163,7 @@ function mountChrome(){
   <footer>
     <svg class="thread th-a" data-thread="tr"></svg><svg class="thread th-b" data-thread="bl"></svg>
     <div class="wrap">
-      <img class="fl" src="assets/brand/logo-cream.png" alt="Sewn by Saro" width="806" height="443">
+      <img class="fl" src="assets/brand/logo-cream.png" alt="Sewn by Saro" width="806" style="height:auto">
       <p class="tagline">handmade, for you ♥</p>
       <a class="ig" href="${IG_URL}" target="_blank" rel="noopener">@sewnbysaro</a>
       <p class="small"><a href="index.html">about</a> · <a href="shop.html">shop</a> · <a href="custom.html">custom</a></p>
@@ -171,7 +171,7 @@ function mountChrome(){
     </div></footer>
   <div id="scrim"></div>
   <aside id="bag" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true">
-    <div class="hd"><img src="assets/brand/logo.png" alt="Sewn by Saro">
+    <div class="hd"><img src="assets/brand/logo.png" style="height:auto" alt="Sewn by Saro">
       <button class="x" id="closeBag" aria-label="Close bag"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
     <div class="label">your bag</div><hr class="rule">
     <div class="items" id="items"></div>
@@ -228,43 +228,50 @@ function renderBag(){
   $('#checkout').disabled=!state.bag.length; $('#checkout').style.opacity=state.bag.length?1:.4;
 }
 
-/* ── chalk cursor: sticks exactly to the pointer, dusty and grainy like a stick of chalk ── */
+/* ── chalk cursor: pastel dust, the chalk tip stays on the pointer and only a short tail is left behind ── */
 function chalkCursor(){
   if(reduce||matchMedia('(pointer:coarse)').matches) return;
   const c=$('#trail'), x=c.getContext('2d');
   let W=0,H=0; const rs=()=>{ W=innerWidth;H=innerHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }; rs(); addEventListener('resize',rs);
-  let lx=null,ly=null,col='#8E9A8B',tick=0,run=0;
+  let lx=null,ly=null,px=-99,py=-99,seen=false,tick=0,run=0,rgb=[200,210,196],rgb2=[255,255,255];
   const P=[];
   const g=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
-  function stamp(px,py){
-    run+=2;
-    const press=.55+.45*Math.sin(run/23)*Math.sin(run/9.7);          // chalk skips a little as it drags
-    if(press<.18) return;
-    const n=Math.round(9+press*12);
-    for(let i=0;i<n;i++){
-      const a=Math.random()*6.283, d=Math.abs(g())*(2.2+press*2.6);
-      P.push({x:px+Math.cos(a)*d,y:py+Math.sin(a)*d,r:.45+Math.random()*1.35,a:.4+Math.random()*.5,l:1,d:.017+Math.random()*.018,k:Math.random()<.13?2:1});
-    }
-    if(Math.random()<.5) P.push({x:px+g()*2,y:py+g()*2,r:1.6+Math.random()*1.4,a:.22,l:1,d:.02+Math.random()*.012,k:1}); // crumbs
+  const pastel=(v,k)=>Math.round(v+(255-v)*k);
+  function readColour(){
+    const m=(getComputedStyle(root).getPropertyValue('--accent')||'').match(/\d+(\.\d+)?/g);
+    if(m&&m.length>=3){ const r=+m[0],gg=+m[1],b=+m[2]; rgb=[pastel(r,.38),pastel(gg,.38),pastel(b,.38)]; rgb2=[pastel(r,.62),pastel(gg,.62),pastel(b,.62)]; }
+  }
+  readColour();
+  function stamp(sx,sy){
+    run+=2; const press=.6+.4*Math.sin(run/23)*Math.sin(run/9.7);
+    const n=Math.round(8+press*9);
+    for(let i=0;i<n;i++){ const a=Math.random()*6.283, d=Math.abs(g())*(2+press*2.2);
+      P.push({x:sx+Math.cos(a)*d,y:sy+Math.sin(a)*d,r:.5+Math.random()*1.3,a:.5+Math.random()*.4,l:1,d:.05+Math.random()*.04,k:Math.random()<.35?2:1}); }
   }
   function seg(x1,y1){
+    px=x1; py=y1; seen=true;
     if(lx===null){ lx=x1; ly=y1; }
     const d=Math.hypot(x1-lx,y1-ly), steps=Math.max(1,Math.ceil(d/1.6));
     for(let i=1;i<=steps;i++) stamp(lx+(x1-lx)*i/steps, ly+(y1-ly)*i/steps);
     lx=x1; ly=y1;
   }
   addEventListener('pointermove',e=>{ const ev=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; (ev.length?ev:[e]).forEach(q=>seg(q.clientX,q.clientY)); },{passive:true});
-  document.addEventListener('pointerleave',()=>{ lx=null; });
+  document.addEventListener('pointerleave',()=>{ lx=null; seen=false; });
   (function loop(){
     x.clearRect(0,0,W,H);
-    if(tick++%8===0) col=getComputedStyle(root).getPropertyValue('--accent').trim()||col;
+    if(tick++%10===0) readColour();
     for(let i=P.length-1;i>=0;i--){
       const p=P[i]; p.l-=p.d; if(p.l<=0){ P.splice(i,1); continue; }
-      x.globalAlpha=p.a*p.l; x.fillStyle=p.k===2?'#342215':col;
+      const q=p.k===2?rgb2:rgb; x.globalAlpha=p.a*p.l; x.fillStyle=`rgb(${q[0]},${q[1]},${q[2]})`;
       x.beginPath(); x.arc(p.x,p.y,p.r,0,6.283); x.fill();
     }
+    if(seen){   // the chalk tip: always sitting exactly on the pointer
+      for(let i=0;i<7;i++){ const a=Math.random()*6.283, d=Math.abs(g())*4.2;
+        x.globalAlpha=.5+Math.random()*.4; x.fillStyle=`rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+        x.beginPath(); x.arc(px+Math.cos(a)*d,py+Math.sin(a)*d,.6+Math.random()*1.2,0,6.283); x.fill(); }
+    }
     x.globalAlpha=1;
-    if(P.length>4000) P.splice(0,P.length-4000);
+    if(P.length>2500) P.splice(0,P.length-2500);
     requestAnimationFrame(loop);
   })();
 }

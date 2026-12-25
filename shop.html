@@ -102,13 +102,13 @@
     <div class="card-scene">
       <div class="notecard" id="notecard" tabindex="0" role="button" aria-label="Note card, tap to flip and write your note">
         <div class="nc front">
-          <div class="ph"><div class="disc"><img id="ncImg" src="assets/img/stripe-1.jpg" alt=""></div></div>
+          <div class="ph"><div class="disc"><img id="ncImg" src="assets/img/flat-stripe.jpg" alt=""></div></div>
           <div class="tx">
             <div class="script">made for you</div>
             <div class="label" id="ncLabel">the blue stripe everything halter</div>
             <p id="ncText">every stripe on this top was lined up by hand. thank you for giving it a home.</p>
             <div class="sig"><span>—</span><b>saro</b></div>
-            <div class="foot"><span class="ig">@sewnbysaro</span><img src="assets/brand/logo.png" alt="Sewn by Saro"></div>
+            <div class="foot"><span class="ig">@sewnbysaro</span><img src="assets/brand/logo.png" style="height:auto" alt="Sewn by Saro"></div>
           </div>
         </div>
         <div class="nc back">
@@ -122,7 +122,7 @@
             <div class="script">care</div>
             <div class="label" id="ncFab">linen</div>
             <div id="ncCare"></div>
-            <img src="assets/brand/logo.png" alt="Sewn by Saro">
+            <img src="assets/brand/logo.png" style="height:auto" alt="Sewn by Saro">
             <div class="ig">@sewnbysaro</div>
           </div>
         </div>
@@ -133,7 +133,7 @@
       <p class="label">in every parcel</p>
       <h2 class="h1">a note card, written for whoever is wearing it.</h2>
       <p>each halter comes with one of these. flip it over, write a few lines for yourself or for a friend, and we'll hand-copy it onto the card before it ships.</p>
-      <label class="chk"><input type="checkbox" id="noteOn"> add my note to the order</label>
+      <label class="chk"><input type="checkbox" id="noteOn" checked> add my note to the order</label>
       <div class="row"><a class="btn" href="#shop">back to the halter</a></div>
     </div>
   </div>
@@ -252,7 +252,7 @@ function renderProduct(rebuild=true){
   if(rebuild) buildGallery();
   $('#accHand').innerHTML=`<p>${C.hand}</p><p class="note" style="margin-top:10px">${C.cnote}</p>`;
   careRender(C.fabric);
-  $('#ncImg').src=`assets/img/${C.photos[0]}.jpg`; $('#ncLabel').textContent=C.full; $('#ncText').textContent=C.card;
+  $('#ncImg').src=`assets/img/${C.flat}.jpg`; $('#ncLabel').textContent=C.full; $('#ncText').textContent=C.card;
 }
 
 /* ── care ── */
